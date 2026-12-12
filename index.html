@@ -10,9 +10,11 @@
 <script src="site.js" defer></script>
 </head>
 <body>
+<div class="reading-progress" aria-hidden="true"></div>
 <main>
 <div class="landing" id="home">
   <img class="hero-art" src="hero.png" alt="" fetchpriority="high">
+  <div class="hero-orbit" aria-hidden="true"><div class="orbit-track"><i></i><i></i></div></div>
   <header class="wrap top">
     <a class="brand" href="#home"><span class="brand-icon" aria-hidden="true">&lt;/&gt;</span> My<span class="gradient">Portfolio</span></a>
     <button class="menu round" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">☰</button>
@@ -50,7 +52,21 @@
   <section id="about"><h2>About <span class="gradient">Me</span></h2><p>I’m Poonam Arya, a website developer and BCA student from Pilkholi, near Ranikhet in Uttarakhand. I enjoy turning ideas into websites that are easy to use across devices.</p></section>
   <section id="skills"><h2>Technical <span class="gradient">Skills</span></h2><div class="grid"><article><h3>Frontend</h3><p>HTML, CSS, JavaScript and React</p></article><article><h3>Backend</h3><p>PHP, Laravel and MySQL</p></article><article><h3>Mobile</h3><p>Responsive web interfaces and Android development</p></article></div></section>
   <section id="services"><h2>Development <span class="gradient">Services</span></h2><div class="grid"><article id="web"><h3>Website Development</h3><p>Responsive portfolio, business and content-driven websites.</p></article><article id="apps"><h3>Application Development</h3><p>Interactive web applications with mobile-friendly layouts.</p></article><article id="api"><h3>API Development</h3><p>Connect a website or application to its data and backend.</p></article><article id="software"><h3>Custom Software</h3><p>Build focused tools around the tasks your project needs.</p></article></div></section>
-  <section id="projects"><h2>Featured <span class="gradient">Project</span></h2><div class="grid"><article><h3>Poonam Arya Portfolio</h3><p>A responsive portfolio with animated neon accents, theme switching and a GitHub Pages deployment.</p><a href="https://github.com/rdx89/poonam">View source on GitHub →</a></article></div></section>
+  <section id="projects">
+    <h2>Featured <span class="gradient">Project</span></h2>
+    <article class="project">
+      <a class="project-preview" href="#home" aria-label="Explore the portfolio homepage">
+        <img src="hero.png" loading="lazy" alt="" width="1672" height="941">
+        <span aria-hidden="true">↗</span>
+      </a>
+      <div class="project-copy">
+        <h3>Poonam Arya Portfolio</h3>
+        <p>A responsive developer portfolio with interactive artwork, scroll animations and a light theme.</p>
+        <ul class="project-stack" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <a href="https://github.com/rdx89/poonam">View source on GitHub ↗</a>
+      </div>
+    </article>
+  </section>
   <section id="experience"><h2>Education &amp; <span class="gradient">Experience</span></h2><div class="grid"><article><h3>Bachelor of Computer Applications</h3><p>Currently pursuing BCA.</p></article><article><h3>Website Development</h3><p>Building responsive websites and web applications.</p></article></div></section>
   <section id="contact"><h2>Let’s <span class="gradient">Connect</span></h2><p>Have a website or application in mind? Find me on GitHub.</p><a class="button primary" href="https://github.com/rdx89">View GitHub Profile →</a></section>
 </div>
