@@ -1,7 +1,7 @@
 const themeButton = document.querySelector('.theme');
 const menuButton = document.querySelector('.menu');
 const nav = document.querySelector('nav');
-const links = [...nav.querySelectorAll('a')];
+const links = document.querySelectorAll('#nav a, .app-nav a');
 
 function setTheme(light) {
   document.documentElement.classList.toggle('light', light);
@@ -111,5 +111,40 @@ if (motion.matches && 'IntersectionObserver' in window) {
   }, { threshold: .12 });
   document.querySelectorAll('.details h2, .details article').forEach(element => {
     observer.observe(element);
+  });
+}
+
+const installButton = document.querySelector('.install-app');
+let installPrompt;
+
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  installPrompt = event;
+  installButton.hidden = false;
+});
+
+installButton.addEventListener('click', async () => {
+  const prompt = installPrompt;
+  if (!prompt) return;
+  installPrompt = undefined;
+  installButton.hidden = true;
+  setMenu(false);
+  try {
+    await prompt.prompt();
+  } catch (error) {
+    console.warn('App installation prompt failed:', error);
+  }
+});
+
+window.addEventListener('appinstalled', () => {
+  installPrompt = undefined;
+  installButton.hidden = true;
+});
+
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(error => {
+      console.warn('Offline setup failed:', error);
+    });
   });
 }
