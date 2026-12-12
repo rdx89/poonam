@@ -1,7 +1,7 @@
 const prefix = 'poonam-portfolio-';
-const version = prefix + 'v1';
+const version = prefix + 'v3';
 const shell = [
-  './', 'style.css', 'site.js', 'hero.png', 'poonam-arya-resume.txt',
+  './', 'style.css', 'site.js', 'extras.js', 'resume.html', 'hero.png', 'poonam-arya-resume.txt',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
 ];
 const scope = self.registration.scope;
